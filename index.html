@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OldApps · Android 1.0–4.4 · Material</title>
+<meta name="description" content="OldApps: índice de apps para Android viejo (1.0 a 4.4 KitKat) con enlaces de descarga directa verificados, filtro por versión de Android y CPU (ARMv5/v6/v7, NEON, Tegra 2, Intel x86). Community index of apps for old Android with verified direct downloads.">
+<link rel="icon" href="favicon.ico">
+<!-- CSS modular: carga en orden (tokens → base → componentes → animaciones → responsive) -->
+<link rel="stylesheet" href="css/00-vars.css">
+<link rel="stylesheet" href="css/01-base.css">
+<link rel="stylesheet" href="css/02-appbar.css">
+<link rel="stylesheet" href="css/03-drawer.css">
+<link rel="stylesheet" href="css/04-chips.css">
+<link rel="stylesheet" href="css/05-cards.css">
+<link rel="stylesheet" href="css/06-detail.css">
+<link rel="stylesheet" href="css/07-widgets.css">
+<link rel="stylesheet" href="css/08-anim.css">
+<link rel="stylesheet" href="css/09-responsive.css">
+</head>
+<body class="mdl">
+
+<!-- ===================== App bar ===================== -->
+<header id="appbar">
+  <div class="ab-row">
+    <button class="ab-ic rip" id="drawerBtn" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>
+    </button>
+    <button class="ab-ic only-detail" id="backBtn" aria-label="Atras">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+    </button>
+    <div class="ab-brand">
+      <span class="ab-logo" aria-hidden="true"></span>
+      <span class="ab-title">OldApps</span>
+      <span class="ab-sub">Android 1.0&ndash;4.4</span>
+    </div>
+    <div class="ab-actions">
+      <button class="ab-ic rip" id="langBtn" aria-label="Idioma"><span class="lang-badge" id="langBadge">ES</span></button>
+      <button class="ab-ic rip" id="searchBtn" aria-label="Buscar">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      </button>
+      <button class="ab-ic rip" id="menuBtn" aria-label="Mas">
+        <svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+      </button>
+    </div>
+  </div>
+  <!-- search row (Material) -->
+  <div class="ab-search" id="searchwrap">
+    <div id="searchbox">
+      <svg viewBox="0 0 24 24" class="s-ico"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      <input id="q" type="text" autocomplete="off" placeholder="">
+      <span class="s-clear" id="sclear" role="button">&#10005;</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== Drawer ===================== -->
+<div id="drawer-mask"></div>
+<nav id="drawer" aria-label="Categorias">
+  <div class="dw-head">
+    <div class="dw-logo" aria-hidden="true"></div>
+    <div class="dw-title">OldApps</div>
+    <div class="dw-sub" id="dwStats"></div>
+  </div>
+  <div class="dw-scroll" id="dwList"></div>
+  <div class="dw-foot">
+    <a href="#" id="dwPolicy">Pol&iacute;tica</a>
+  </div>
+</nav>
+
+<!-- ===================== Main ===================== -->
+<main id="main">
+  <div id="chipsbar">
+    <div id="chips" role="toolbar">
+      <span class="chip f-chip rip" id="sp-andr"><span class="ch-txt"></span><span class="ch-car">&#9662;</span></span>
+      <span class="chip f-chip rip" id="sp-cpu"><span class="ch-txt"></span><span class="qmark" id="neonq" title="NEON">?</span></span>
+      <span class="chip f-chip rip" id="sp-st"><span class="ch-txt"></span><span class="ch-car">&#9662;</span></span>
+      <span class="chip f-chip rip" id="sp-sort"><span class="ch-txt"></span><span class="ch-car">&#9662;</span></span>
+    </div>
+    <div id="countbar" class="count"></div>
+  </div>
+  <div id="hintbar" style="display:none"></div>
+  <div id="list"></div>
+  <button class="mbtn rip" id="morebtn" style="display:none"></button>
+  <div id="statsbar"></div>
+  <noscript>
+    <div class="empty">
+      <div class="big">&#128241;</div>
+      OldApps necesita JavaScript para funcionar (no hay versi&oacute;n alternativa).<br><br>
+      OldApps needs JavaScript to work (there is no alternative version).
+    </div>
+  </noscript>
+</main>
+
+<!-- ===================== Detail (pane / overlay) ===================== -->
+<section id="detail" aria-label="Detalle"></section>
+
+<!-- FAB scroll-to-top -->
+<button id="fab" aria-label="Arriba">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<!-- dropdown -->
+<div id="ddmask"><div class="dropdown" id="dd" style="display:none"></div></div>
+
+<!-- dialog -->
+<div id="dlgmask">
+  <div class="dlg" role="dialog">
+    <h3 id="dlgtitle"></h3>
+    <div class="dlg-body" id="dlgbody"></div>
+    <div class="dlg-btns"><button class="mbtn rip" id="dlgclose">OK</button></div>
+  </div>
+</div>
+
+<div id="toast" class="snackbar"></div>
+
+<!-- Datos: meta primero, luego un archivo por grupo temático -->
+<script src="data/00-meta.js"></script>
+<script src="data/apps-a-core.js"></script>
+<script src="data/apps-b-comm.js"></script>
+<script src="data/apps-c-games.js"></script>
+<script src="data/apps-d-games2.js"></script>
+<script src="data/apps-e-revival.js"></script>
+<script src="data/apps-f-life.js"></script>
+<!-- Lógica: utilidades → i18n → búsqueda → modelo → renders → overlays → router → arranque -->
+<script src="js/00-util.js"></script>
+<script src="js/01-i18n.js"></script>
+<script src="js/02-search.js"></script>
+<script src="js/03-model.js"></script>
+<script src="js/04-icons.js"></script>
+<script src="js/05-chips.js"></script>
+<script src="js/06-drawer.js"></script>
+<script src="js/07-list.js"></script>
+<script src="js/08-detail.js"></script>
+<script src="js/09-overlays.js"></script>
+<script src="js/10-router.js"></script>
+<script src="js/11-main.js"></script>
+</body>
+</html>
