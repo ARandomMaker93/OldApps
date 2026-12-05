@@ -1,0 +1,98 @@
+/* ============================================================
+   OldApps v4 — 04-chips.css
+   Chips de filtro (Lollipop) + barra de contadores + dropdown.
+   ============================================================ */
+
+#chipsbar {
+  position: fixed; top: var(--header-h); left: 0; right: 0; z-index: var(--z-chips);
+  background: var(--bg); border-bottom: 1px solid #161616;
+  height: var(--chipsbar-h);          /* altura fija por breakpoint (variable) */
+  box-sizing: border-box; -webkit-box-sizing: border-box;
+}
+/* FIX v5: en modo ancho la fila de chips empieza DESPUÉS del drawer
+   (antes empezaba en x=0 y quedaba debajo del panel lateral). */
+body.wide #chipsbar { left: var(--drawer-w); }
+#chips {
+  white-space: nowrap; overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 9px 12px 0;
+}
+#chips .chip { margin: 0 8px 0 0; }   /* en el carrusel no hay margen inferior */
+
+/* contador: en pantallas estrechas ocupa su propia fila fina debajo de los
+   chips (nada se solapa); en anchas va en línea a la derecha (09-responsive) */
+.count {
+  padding: 1px 14px 6px;
+  font-size: 11px; color: var(--text-54); line-height: 1.35;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.count b { color: var(--text-70); font-weight: 700; }
+/* NUEVO v5.1: con filtros activos, el número que queda se resalta en
+   color de acento para que se note que es un recuento filtrado */
+.count.filtered b { color: var(--accent-300); }
+.count.filtered { color: var(--text-70); }
+/* contador del drawer cuando hay filtros: pequeño matiz de acento */
+.dw-item .dw-cnt.on { color: var(--accent-300); font-weight: 700; }
+
+/* chips base */
+.chip {
+  display: inline-block; vertical-align: middle;
+  background: var(--raised); color: var(--text-70);
+  border-radius: 16px; padding: 6px 14px 6px 12px;
+  font-size: 13px; margin: 0 8px 8px 0; cursor: pointer; position: relative;
+  border: 0; line-height: 1;
+  -webkit-transition: background .18s, color .18s, box-shadow .18s;
+  transition: background .18s, color .18s, box-shadow .18s;
+}
+.chip:hover { background: #2a2a2a; color: var(--text); }
+.chip:active { box-shadow: inset 0 1px 4px rgba(0, 0, 0, .5); }
+.chip.sel { background: var(--accent-bg-2); color: var(--accent-300); }
+.chip .ch-car { font-size: 9px; margin-left: 6px; color: var(--text-38); }
+.chip.sel .ch-car { color: var(--accent-300); }
+.chip .ch-x { margin-left: 6px; color: var(--text-38); font-weight: 700; }
+.qmark {
+  display: inline-block; vertical-align: middle; margin-left: 6px;
+  width: 15px; height: 15px; line-height: 15px; font-size: 10px; text-align: center;
+  border: 1px solid var(--text-38); color: var(--text-54); border-radius: 50%;
+  position: relative; top: -1px; cursor: pointer;
+}
+.qmark:hover { border-color: var(--accent-300); color: var(--accent-300); }
+
+/* estados (funciona / parcial / roto) */
+.chip.st-ok   { background: rgba(38, 166, 154, .18); color: var(--ok); }
+.chip.st-leg  { background: var(--warn-bg); color: var(--warn); }
+.chip.st-dead { background: var(--bad-bg); color: var(--bad); }
+.chip.w-y     { background: var(--accent-bg); color: var(--accent-300); }
+.chip.w-n     { background: var(--bad-bg); color: var(--bad); }
+.chip.w-u     { background: var(--amber-bg); color: var(--amber); }
+.chip.v       { background: #1e1e1e; color: var(--text-54); }
+.chip.t2      { background: #241a2e; color: #CE93D8; }
+.chip.rvp     { background: var(--warn-bg); color: var(--warn); }
+.chip.rvr     { background: var(--accent-bg); color: var(--accent-300); }
+
+/* dropdown (menú Lollipop) */
+#ddmask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: var(--z-dd);
+  display: none;
+}
+#ddmask.open { display: block; }
+.dropdown {
+  position: fixed; z-index: calc(var(--z-dd) + 2); min-width: 200px; max-width: 280px;
+  background: #242424; border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+  padding: 8px 0; max-height: 70%; overflow-y: auto;
+  -webkit-transform-origin: top left;
+  transform-origin: top left;
+  -webkit-animation: ddIn .16s cubic-bezier(.2, .8, .3, 1);
+  animation: ddIn .16s cubic-bezier(.2, .8, .3, 1);
+}
+.dd-item {
+  padding: 11px 16px; font-size: 14px; color: var(--text); cursor: pointer;
+  position: relative; white-space: nowrap;
+  -webkit-transition: background .12s;
+  transition: background .12s;
+}
+.dd-item:hover { background: rgba(255, 255, 255, .06); }
+.dd-item.sel { color: var(--accent-300); }
+.dd-item .dchk { float: right; color: var(--accent-300); margin-left: 16px; }
+.dd-sep { border-top: 1px solid rgba(255, 255, 255, .1); margin: 6px 0; }

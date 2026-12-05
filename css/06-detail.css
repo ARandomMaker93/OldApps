@@ -1,0 +1,104 @@
+/* ============================================================
+   OldApps v4 — 06-detail.css
+   Panel de detalle. FIX v4: en v3 el encabezado (icono + título)
+   quedaba DETRÁS de la app bar (pane con top:0 y z-index menor),
+   así que "no se veía el icono". Ahora:
+   - ancho (tablet landscape+): panel fijo a la derecha que empieza
+     DEBAJO de la app bar (top: header-h) — icono y título visibles.
+   - estrecho: overlay a pantalla completa bajo la fila de la appbar;
+     la fila de búsqueda se colapsa mientras el detalle está abierto.
+   ============================================================ */
+
+#detail { display: none; }
+
+body.detail-open.wide #detail {
+  display: block; position: fixed;
+  top: var(--header-h); right: 0; bottom: 0; width: var(--detail-w);
+  background: var(--detail-bg);
+  border-left: 1px solid #1c1c1c;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  z-index: var(--z-detail);
+  -webkit-animation: detailIn .22s cubic-bezier(.2, .8, .3, 1);
+  animation: detailIn .22s cubic-bezier(.2, .8, .3, 1);
+}
+
+body.detail-open.narrow #detail {
+  display: block; position: fixed;
+  top: var(--appbar-h); left: 0; right: 0; bottom: 0;
+  background: var(--detail-bg);
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  z-index: calc(var(--z-detail) + 1);
+  padding: 8px 16px 32px;
+  -webkit-animation: detailUp .26s cubic-bezier(.2, .8, .3, 1);
+  animation: detailUp .26s cubic-bezier(.2, .8, .3, 1);
+}
+
+/* cabecera: icono grande + nombre + categoría (SIEMPRE visible) */
+.d-head { padding: 16px 20px 14px; border-bottom: 1px solid var(--divider); position: relative; }
+body.detail-open.narrow .d-head { padding: 16px 4px 14px; }
+.d-head .appico, .d-head .tile, .d-head .icow {
+  width: 64px; height: 64px; margin: 0 16px 6px 0; border-radius: 6px;
+  -webkit-box-shadow: 0 2px 6px rgba(0, 0, 0, .5);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .5);
+}
+/* botón de cierre del panel (visible en cualquier ancho) */
+.d-x {
+  position: absolute; top: 14px; right: 12px;
+  width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: var(--raised); cursor: pointer; padding: 0;
+  -webkit-transition: background .15s;
+  transition: background .15s;
+}
+.d-x:hover { background: #2e2e2e; }
+.d-x:active svg { fill: var(--accent-300); }
+.d-x svg { width: 18px; height: 18px; fill: var(--text-54); vertical-align: middle; }
+.d-head h2 { font-size: 22px; font-weight: 500; color: var(--text); line-height: 1.2; margin-right: 44px; }
+.d-cat { font-size: 12px; color: var(--accent-300); margin: 4px 0 0; }
+.d-chips { margin-top: 10px; overflow: hidden; }
+
+.d-sec { padding: 16px 20px; border-bottom: 1px solid var(--divider-soft); }
+body.detail-open.narrow .d-sec { padding: 14px 4px; }
+.d-sec h3 {
+  font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-38); margin-bottom: 10px;
+}
+.d-sec p { font-size: 14px; color: var(--text-70); line-height: 1.55; }
+.d-note {
+  margin-top: 10px; font-size: 12px; color: var(--amber);
+  background: var(--amber-bg); border-radius: var(--radius); padding: 10px 12px;
+}
+.d-quote {
+  margin-top: 12px; font-size: 13px; color: var(--text-54); font-style: italic;
+  border-left: 3px solid var(--accent-dk); padding: 2px 0 2px 12px; line-height: 1.5;
+}
+.d-quote .who { display: block; font-style: normal; font-size: 11px; color: var(--text-38); margin-top: 6px; }
+.d-quote .who a { color: var(--accent-300); }
+
+/* descargas: botón con versión + tamaño */
+.dl-row { margin-bottom: 12px; }
+.btn-dl {
+  display: inline-block; background: var(--accent); color: #fff;
+  border: 0; border-radius: var(--radius); padding: 10px 16px;
+  font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none;
+  position: relative; overflow: hidden; line-height: 1.3;
+  -webkit-transition: background .18s, -webkit-transform .12s;
+  transition: background .18s, transform .12s;
+}
+.btn-dl:hover { background: #00897B; -webkit-transform: translateY(-1px); transform: translateY(-1px); }
+.btn-dl:active { background: var(--accent-dk); -webkit-transform: none; transform: none; }
+.btn-dl .b-dl-ico {
+  display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px;
+  fill: #fff;
+}
+.btn-dl .b-v { font-weight: 400; font-size: 12px; opacity: .85; }
+.dl-info { font-size: 11px; color: var(--text-38); margin-top: 5px; }
+.dl-info .v-lab { color: var(--text-54); }
+.dl-info .vok { color: var(--ok); }
+.dl-row a.dl-page {
+  display: inline-block; color: var(--accent-300); font-size: 13px; padding: 7px 0;
+  text-decoration: none;
+}
+.dl-row a.dl-page:hover { color: #80CBC4; }
+.src-row a { display: block; font-size: 13px; color: var(--text-54); padding: 6px 0; }
+.src-row a:hover { color: var(--accent-300); }
+.src-row .src-h { color: var(--text-70); }

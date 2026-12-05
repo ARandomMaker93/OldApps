@@ -1,0 +1,64 @@
+/* ============================================================
+   OldApps v4 — 00-vars.css
+   Material Design (Android 5.0 Lollipop) dark theme tokens.
+   Paleta Material 2014 (dark):
+     bg          #000000
+     surface     #141414   raised #1c1c1c   drawer #1c1c1c
+     canvas      #0a0a0a   (fondo del área de contenido)
+     divider     rgba(255,255,255,.09)
+     text        #ECEFF1 / 70% #B2BBBD / 54% #9AA0A6 / 38% #737B80
+     accent      teal 500 #009688 · 300 #4DB6AC · dark #00695C
+     ok green    #26A69A   legacy amber #FFA726   dead red #EF5350
+   ============================================================ */
+
+:root {
+  --bg: #000000;
+  --canvas: #0a0a0a;          /* fondo del main (algo más claro que negro puro) */
+  --surface: #141414;         /* tarjetas */
+  --raised: #1c1c1c;          /* chips, inputs, superficies elevadas */
+  --over: #232323;            /* hover de tarjetas */
+  --drawer-bg: #1a1a1a;
+  --detail-bg: #101010;
+  --divider: rgba(255,255,255,.09);
+  --divider-soft: rgba(255,255,255,.055);
+  --text: #ECEFF1;
+  --text-70: #B2BBBD;
+  --text-54: #9AA0A6;
+  --text-38: #737B80;
+  --accent: #009688;
+  --accent-300: #4DB6AC;
+  --accent-dk: #00695C;
+  --accent-bg: rgba(0, 150, 136, .14);
+  --accent-bg-2: rgba(0, 150, 136, .24);
+  --ok: #26A69A;
+  --warn: #FFA726;
+  --warn-bg: rgba(255, 167, 38, .14);
+  --bad: #EF5350;
+  --bad-bg: rgba(239, 83, 80, .14);
+  --amber: #FFD54F;
+  --amber-bg: rgba(255, 213, 79, .10);
+
+  /* elevaciones (Material) */
+  --z-appbar: 70;
+  --z-drawer: 80;
+  --z-mask: 78;
+  --z-chips: 60;
+  --z-detail: 65;
+  --z-fab: 72;
+  --z-dd: 90;
+  --z-dlg: 95;
+  --z-toast: 96;
+  --shadow-1: 0 2px 5px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.4);
+  --shadow-2: 0 3px 8px rgba(0,0,0,.7);
+  --shadow-3: 0 5px 15px rgba(0,0,0,.8);
+
+  /* geometría */
+  --appbar-h: 56px;            /* fila principal */
+  --search-h: 49px;            /* fila de búsqueda (8+40+1) */
+  --header-h: 105px;           /* appbar + search */
+  --chipsbar-h: 60px;          /* estrecho: chips + contador apilados (≥720px baja a 45) */
+  --drawer-w: 256px;
+  --detail-w: 400px;
+  --radius: 2px;                /* Lollipop */
+  --card-gap: 10px;
+}

@@ -1,0 +1,106 @@
+/* ============================================================
+   OldApps v4 — 08-anim.css
+   Keyframes y utilidades de animación. Todas respetan
+   prefers-reduced-motion (se desactivan por completo).
+   ============================================================ */
+
+/* entrada escalonada de tarjetas (JS pone --i, máx 12 escalones) */
+.app {
+  -webkit-animation: cardIn .32s cubic-bezier(.2, .8, .3, 1) both;
+  animation: cardIn .32s cubic-bezier(.2, .8, .3, 1) both;
+  -webkit-animation-delay: calc(var(--i, 0) * 26ms);
+  animation-delay: calc(var(--i, 0) * 26ms);
+}
+.app.pressed { -webkit-transform: scale(.985); transform: scale(.985); }
+
+@-webkit-keyframes cardIn {
+  from { opacity: 0; -webkit-transform: translateY(14px); transform: translateY(14px); }
+  to   { opacity: 1; -webkit-transform: none; transform: none; }
+}
+@keyframes cardIn {
+  from { opacity: 0; -webkit-transform: translateY(14px); transform: translateY(14px); }
+  to   { opacity: 1; -webkit-transform: none; transform: none; }
+}
+
+/* app bar elevándose */
+@-webkit-keyframes barLift { from { box-shadow: 0 0 0 rgba(0, 0, 0, 0); } to { box-shadow: 0 2px 5px rgba(0, 0, 0, .55), 0 1px 2px rgba(0, 0, 0, .4); } }
+@keyframes barLift { from { box-shadow: 0 0 0 rgba(0, 0, 0, 0); } to { box-shadow: 0 2px 5px rgba(0, 0, 0, .55), 0 1px 2px rgba(0, 0, 0, .4); } }
+
+/* drawer deslizando (overlay, no en wide) */
+body:not(.wide) #drawer {
+  -webkit-transition: -webkit-transform .24s cubic-bezier(.2, .8, .3, 1);
+  transition: transform .24s cubic-bezier(.2, .8, .3, 1);
+}
+#drawer-mask { -webkit-transition: opacity .2s; transition: opacity .2s; }
+
+/* detalle: entra desde la derecha (wide) */
+@-webkit-keyframes detailIn {
+  from { opacity: 0; -webkit-transform: translateX(26px); transform: translateX(26px); }
+  to   { opacity: 1; -webkit-transform: none; transform: none; }
+}
+@keyframes detailIn {
+  from { opacity: 0; -webkit-transform: translateX(26px); transform: translateX(26px); }
+  to   { opacity: 1; -webkit-transform: none; transform: none; }
+}
+/* detalle: sube (estrecho) */
+@-webkit-keyframes detailUp {
+  from { opacity: 0; -webkit-transform: translateY(20px); transform: translateY(20px); }
+  to   { opacity: 1; -webkit-transform: none; transform: none; }
+}
+@keyframes detailUp {
+  from { opacity: 0; -webkit-transform: translateY(20px); transform: translateY(20px); }
+  to   { opacity: 1; -webkit-transform: none; transform: none; }
+}
+
+/* dropdown (origen arriba-izquierda, escala Material) */
+@-webkit-keyframes ddIn {
+  from { opacity: 0; -webkit-transform: scale(.92); transform: scale(.92); }
+  to   { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+}
+@keyframes ddIn {
+  from { opacity: 0; -webkit-transform: scale(.92); transform: scale(.92); }
+  to   { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+}
+
+/* diálogo */
+@-webkit-keyframes dlgIn {
+  from { opacity: 0; -webkit-transform: scale(.9); transform: scale(.9); }
+  to   { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+}
+@keyframes dlgIn {
+  from { opacity: 0; -webkit-transform: scale(.9); transform: scale(.9); }
+  to   { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+}
+
+/* FAB */
+@-webkit-keyframes fabIn {
+  from { opacity: 0; -webkit-transform: scale(.4) translateY(10px); transform: scale(.4) translateY(10px); }
+  to   { opacity: 1; -webkit-transform: scale(1) translateY(0); transform: scale(1) translateY(0); }
+}
+@keyframes fabIn {
+  from { opacity: 0; -webkit-transform: scale(.4) translateY(10px); transform: scale(.4) translateY(10px); }
+  to   { opacity: 1; -webkit-transform: scale(1) translateY(0); transform: scale(1) translateY(0); }
+}
+@-webkit-keyframes fabOut {
+  from { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+  to   { opacity: 0; -webkit-transform: scale(.4) translateY(10px); transform: scale(.4) translateY(10px); }
+}
+@keyframes fabOut {
+  from { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+  to   { opacity: 0; -webkit-transform: scale(.4) translateY(10px); transform: scale(.4) translateY(10px); }
+}
+
+/* pulso de acento para el chip NEON (?) */
+.qmark { -webkit-animation: none; animation: none; }
+
+/* accesibilidad: sin animaciones si el usuario lo pide */
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after {
+    -webkit-animation-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    -webkit-animation-iteration-count: 1 !important;
+    animation-iteration-count: 1 !important;
+    -webkit-transition-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

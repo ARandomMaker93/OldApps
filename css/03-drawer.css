@@ -1,0 +1,98 @@
+/* ============================================================
+   OldApps v4 — 03-drawer.css
+   Navigation drawer Lollipop: cabecera, grupos, items con
+   contador, activo con barra de acento. Animación en 08-anim.
+   ============================================================ */
+
+#drawer-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: var(--z-mask);
+  background: rgba(0, 0, 0, .5); display: none;
+}
+#drawer {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: var(--z-drawer);
+  width: 280px; max-width: 86%;
+  background: var(--drawer-bg);
+  box-shadow: var(--shadow-2);
+  overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  display: none; /* overlay por defecto; JS/estilos amplían */
+  -webkit-transform: translateX(-100%);
+  transform: translateX(-100%);
+}
+body.drawer-open #drawer,
+body.wide #drawer { display: block; }
+body.drawer-open #drawer {
+  -webkit-transform: translateX(0);
+  transform: translateX(0);
+}
+body.drawer-open #drawer-mask { display: block; }
+/* FIX v5: en modo ancho el drawer NO debe tapar la app bar ni los chips
+   (antes arrancaba en top:0 con z-index 80 y cubría el hamburger, la marca
+   y los dos primeros chips: la interfaz quedaba "media rota" en PC). */
+body.wide #drawer {
+  box-shadow: none; width: var(--drawer-w); max-width: none;
+  top: var(--header-h);            /* empieza DEBAJO de la app bar */
+  -webkit-transform: none; transform: none;
+}
+/* la cabecera del drawer sobra en modo ancho: la app bar ya lleva marca */
+body.wide #drawer .dw-head { padding: 14px 16px 10px; }
+body.wide #drawer .dw-logo { display: none; }
+body.wide #drawer .dw-title { margin-left: 0; font-size: 16px; }
+body.wide #drawer .dw-sub { margin-left: 0; }
+body.wide.drawer-open #drawer-mask { display: none; }
+
+.dw-head { padding: 18px 16px 14px; border-bottom: 1px solid var(--divider); }
+.dw-logo {
+  float: left; width: 34px; height: 18px; margin: 6px 12px 0 0;
+  background: var(--accent); border-radius: 3px 3px 14px 14px; position: relative;
+}
+.dw-logo:before, .dw-logo:after {
+  content: ""; position: absolute; top: -6px; width: 3px; height: 9px;
+  background: var(--accent); border-radius: 2px;
+}
+.dw-logo:before { left: 7px; -webkit-transform: rotate(-30deg); transform: rotate(-30deg); }
+.dw-logo:after  { right: 7px; -webkit-transform: rotate(30deg); transform: rotate(30deg); }
+.dw-title { font-size: 18px; font-weight: 500; color: var(--text); margin-left: 58px; }
+.dw-sub { font-size: 11px; color: var(--text-38); margin: 3px 0 0 58px; line-height: 1.35; overflow-wrap: break-word; }
+
+.dw-scroll { padding: 8px 0 12px; }
+.dw-group {
+  font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-38); padding: 14px 16px 6px;
+}
+.dw-item {
+  display: block; padding: 9px 14px 9px 16px; cursor: pointer;
+  font-size: 14px; color: var(--text-70); position: relative;
+  -webkit-transition: background .15s, color .15s;
+  transition: background .15s, color .15s;
+}
+.dw-item .dw-ic { float: left; width: 22px; height: 22px; margin-right: 14px; fill: var(--text-54); }
+.dw-item .dw-ic svg { width: 22px; height: 22px; fill: inherit; }
+.dw-item .dw-t {
+  display: inline-block; vertical-align: middle; max-width: 62%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.dw-item .dw-cnt {
+  float: right; font-size: 11px; color: var(--text-38);
+  background: #151515; border-radius: 8px; padding: 1px 7px; margin-top: 2px;
+}
+.dw-item:hover { background: rgba(255, 255, 255, .05); color: var(--text); }
+.dw-item.sel { background: var(--accent-bg); color: var(--accent-300); }
+.dw-item.sel .dw-ic { fill: var(--accent-300); }
+.dw-item.sel .dw-cnt { color: var(--accent-300); background: var(--accent-bg-2); }
+.dw-item.sel:before {
+  content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px;
+  background: var(--accent); border-radius: 0 2px 2px 0;
+}
+
+/* mejora progresiva: con flex los títulos largos se recortan limpiamente */
+@supports (display: flex) {
+  .dw-item { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+  .dw-item .dw-ic { float: none; -webkit-flex: 0 0 22px; flex: 0 0 22px; }
+  .dw-item .dw-t { display: block; max-width: none; -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; }
+  .dw-item .dw-cnt { float: none; -webkit-flex: 0 0 auto; flex: 0 0 auto; margin-top: 0; }
+}
+
+.dw-foot { border-top: 1px solid var(--divider); padding: 10px 16px 16px; }
+.dw-foot a { font-size: 12px; color: var(--text-38); margin-right: 14px; }
+.dw-foot a:hover { color: var(--accent-300); }

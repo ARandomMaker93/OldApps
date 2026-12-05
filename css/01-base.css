@@ -1,0 +1,36 @@
+/* ============================================================
+   OldApps v4 — 01-base.css
+   Reset, tipografía (Roboto), cuerpos y scrollbars.
+   ============================================================ */
+
+* { margin: 0; padding: 0; -webkit-tap-highlight-color: rgba(77, 182, 172, .25); }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Roboto, 'Droid Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+a { color: var(--accent-300); text-decoration: none; }
+a:visited { color: var(--accent-300); }
+a:hover { color: #80CBC4; }
+button { font-family: inherit; color: inherit; }
+img { border: 0; }
+h1, h2, h3, h4 { font-weight: 500; }
+:focus { outline: none; }
+:focus-visible { outline: 1px solid var(--accent-300); outline-offset: -1px; }
+
+/* selección de texto con el acento */
+::selection { background: rgba(0, 150, 136, .35); }
+::-moz-selection { background: rgba(0, 150, 136, .35); }
+
+/* scrollbar estilo Material (navegadores modernos) */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2c2c2c; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+
+/* accesibilidad: anillo de foco en elementos interactivos de teclado */
+.rip:focus-visible { outline: 1px solid var(--accent-300); outline-offset: -1px; }
